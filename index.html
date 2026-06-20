@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>المركز التكنولوجي للميكاترونيكس والدرون</title>
+    <style>
+        :root {
+            --bg-color: #0a0f1d;
+            --text-color: #ffffff;
+            --accent-color: #00f2fe; 
+            --secondary-color: #4facfe;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow-x: hidden;
+        }
+
+        .hero-section {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+        }
+
+        /* تفاصيل ووصف المشروع المعماري */
+        .project-details {
+            text-align: center;
+            max-width: 800px;
+            z-index: 10;
+            margin-bottom: 25px;
+        }
+
+        .project-details h1 {
+            font-size: clamp(2rem, 7vw, 3rem); 
+            margin-bottom: 5px;
+            background: linear-gradient(45deg, var(--accent-color), var(--secondary-color));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 20px rgba(0, 242, 254, 0.2);
+        }
+
+        .project-details h2 {
+            font-size: clamp(1.1rem, 4vw, 1.4rem);
+            color: #8a99ad;
+            margin-bottom: 15px;
+            font-weight: 400;
+        }
+
+        .project-details p {
+            font-size: clamp(0.95rem, 3.5vw, 1.1rem);
+            line-height: 1.8;
+            color: #ccd6f6;
+            margin-bottom: 25px;
+            padding: 0 15px;
+            text-align: justify;
+            text-align-last: center;
+        }
+
+        /* زر المشاهدة */
+        .cta-btn {
+            background: linear-gradient(135deg, var(--accent-color), var(--secondary-color));
+            color: #000;
+            border: none;
+            padding: 12px 32px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(0, 242, 254, 0.4);
+            transition: 0.3s;
+        }
+
+        .cta-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0, 242, 254, 0.6);
+        }
+
+        /* تصميم الـ Slideshow المتجاوب للموبايل */
+        .slideshow-container {
+            position: relative;
+            width: 100%;
+            max-width: 900px;
+            height: 450px; 
+            margin: 20px auto;
+            overflow: hidden;
+            border-radius: 15px;
+            border: 2px solid var(--accent-color);
+            box-shadow: 0 0 20px rgba(0, 242, 254, 0.2);
+        }
+
+        .slider-wrapper {
+            display: flex;
+            transition: transform 0.5s ease-in-out;
+            height: 100%;
+        }
+
+        .slide {
+            min-width: 100%;
+            height: 100%;
+        }
+
+        .slide img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* أزرار التنقل */
+        .prev, .next {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background-color: rgba(0, 242, 254, 0.15);
+            color: white;
+            padding: 15px;
+            cursor: pointer;
+            border: none;
+            font-size: 1.5rem;
+            z-index: 10;
+            transition: 0.2s;
+        }
+        .next { left: 0; border-radius: 5px 0 0 5px; }
+        .prev { right: 0; border-radius: 0 5px 5px 0; }
+        .prev:hover, .next:hover { background-color: var(--accent-color); color: #000; }
+
+        /* نقاط المؤشر السفلي */
+        .dots-container {
+            text-align: center;
+            padding: 10px;
+            max-width: 90%;
+            margin: 0 auto;
+        }
+        .dot {
+            height: 8px;
+            width: 8px;
+            margin: 0 3px;
+            background-color: #334155;
+            border-radius: 50%;
+            display: inline-block;
+            transition: 0.3s;
+            cursor: pointer;
+        }
+        .active { background-color: var(--accent-color); width: 18px; border-radius: 10px; }
+
+        /* شاشة الفيديو المنبثقة */
+        .video-modal {
+            display: none;
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: rgba(0, 0, 0, 0.95);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+        }
+        .modal-content {
+            width: 90%; max-width: 800px;
+            position: relative;
+            aspect-ratio: 16/9;
+        }
+        video { width: 100%; height: 100%; border-radius: 10px; border: 2px solid var(--accent-color); }
+        .close-btn {
+            position: absolute; top: -50px; left: 0;
+            color: white; font-size: 2.5rem; cursor: pointer;
+        }
+
+        /* تعديلات الموبايل والشاشات الصغيرة */
+        @media (max-width: 768px) {
+            .slideshow-container { height: 260px; }
+            .prev, .next { padding: 10px; font-size: 1.1rem; }
+            .dot { height: 6px; width: 6px; margin: 0 2px; }
+            .active { width: 12px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="hero-section">
+        <div class="project-details">
+            <h1>المركز التكنولوجي</h1>
+            <h2>أبحاث وتطوير الميكاترونيكس والدرون</h2>
+            <p>
+                مشروع تخرج معماري مستقبلي يهدف إلى إنشاء بيئة متكاملة تدعم الابتكار في مجالات هندسة الميكاترونيكس والطائرات بدون طيار (الدرون). 
+                يعتمد التصميم على الخطوط الديناميكية والتوزيع الفراغي الذكي لخدمة المعامل المتطورة, الورش الذكية، ومناطق اختبار الطيران، 
+                ليعكس الهوية التكنولوجية في كتلة معمارية أيقونية.
+            </p>
+            <button class="cta-btn" id="openVideoBtn">مشاهدة المركز التكنولوجي</button>
+        </div>
+
+        <div class="slideshow-container" id="sliderContainer">
+            <div class="slider-wrapper" id="sliderWrapper"></div>
+            
+            <button class="prev" onclick="moveSlide(1)">&#10095;</button>
+            <button class="next" onclick="moveSlide(-1)">&#10094;</button>
+        </div>
+
+        <div class="dots-container" id="dotsContainer"></div>
+
+        <div style="margin-top: 15px; color: #64748b; font-size: 0.8rem; text-align: center;">
+            اسحب لليمين أو اليسار للتنقل بين صور المشروع
+        </div>
+    </div>
+
+    <div class="video-modal" id="videoModal">
+        <div class="modal-content">
+            <span class="close-btn" id="closeVideoBtn">&times;</span>
+            <video id="myVideo" controls>
+                <source src="assets/project-video.mp4" type="video/mp4">
+                متصفحك لا يدعم تشغيل الفيديو.
+            </video>
+        </div>
+    </div>
+
+    <script>
+        const sliderWrapper = document.getElementById('sliderWrapper');
+        const dotsContainer = document.getElementById('dotsContainer');
+        
+        // تم تعديل إجمالي الصور هنا إلى 14 صورة فقط
+        const totalImages = 14; 
+        let currentIndex = 0;
+
+        // توليد الـ 14 صورة والنقاط برمجياً من المجلد المحلي assets
+        for (let i = 1; i <= totalImages; i++) {
+            const slide = document.createElement('div');
+            slide.className = 'slide';
+            slide.innerHTML = `<img src="assets/${i}.jpg" alt="لقطة للمشروع المعماري ${i}" onerror="this.src='https://via.placeholder.com/800x450/0a0f1d/00f2fe?text=Image+${i}'">`;
+            sliderWrapper.appendChild(slide);
+
+            const dot = document.createElement('span');
+            dot.className = 'dot';
+            dot.onclick = () => goToSlide(i-1);
+            dotsContainer.appendChild(dot);
+        }
+
+        const dots = document.querySelectorAll('.dot');
+
+        function updateSlider() {
+            sliderWrapper.style.transform = `translateX(${currentIndex * 100}%)`;
+            dots.forEach((dot, index) => {
+                dot.classList.toggle('active', index === currentIndex);
+            });
+        }
+
+        function moveSlide(direction) {
+            currentIndex += direction;
+            if (currentIndex >= totalImages) currentIndex = 0;
+            if (currentIndex < 0) currentIndex = totalImages - 1;
+            updateSlider();
+        }
+
+        function goToSlide(index) {
+            currentIndex = index;
+            updateSlider();
+        }
+
+        // تحريك تلقائي كل 5 ثوانٍ
+        let autoSlide = setInterval(() => moveSlide(1), 5000);
+
+        // التحكم في الإيقاف المؤقت عند التفاعل
+        document.getElementById('sliderContainer').addEventListener('mouseenter', () => clearInterval(autoSlide));
+        document.getElementById('sliderContainer').addEventListener('mouseleave', () => {
+            clearInterval(autoSlide);
+            autoSlide = setInterval(() => moveSlide(1), 5000);
+        });
+
+        // دعم السحب باللمس (Swipe) لأجهزة الموبايل
+        let touchStartX = 0;
+        let touchEndX = 0;
+
+        document.getElementById('sliderContainer').addEventListener('touchstart', e => {
+            touchStartX = e.changedTouches[0].screenX;
+        }, {passive: true});
+
+        document.getElementById('sliderContainer').addEventListener('touchend', e => {
+            touchEndX = e.changedTouches[0].screenX;
+            handleSwipe();
+        }, {passive: true});
+
+        function handleSwipe() {
+            if (touchStartX - touchEndX > 50) moveSlide(1);  
+            if (touchEndX - touchStartX > 50) moveSlide(-1); 
+        }
+
+        // التحكم في فتح وغلق الفيديو
+        const modal = document.getElementById('videoModal');
+        const myVideo = document.getElementById('myVideo');
+
+        document.getElementById('openVideoBtn').onclick = () => {
+            modal.style.display = 'flex';
+            myVideo.play();
+        };
+
+        const closeModal = () => {
+            modal.style.display = 'none';
+            myVideo.pause();
+            myVideo.currentTime = 0;
+        };
+
+        document.getElementById('closeVideoBtn').onclick = closeModal;
+        window.onclick = (e) => { if (e.target === modal) closeModal(); };
+
+        // تهيئة العرض
+        updateSlider();
+    </script>
+</body>
+</html>
